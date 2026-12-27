@@ -11,6 +11,7 @@ pairs with a verified offset table:
 | Device | iOS version | Build |
 | --- | --- | --- |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
+| iPhone 15 (`iPhone15,4`) | 27.0.1 | `24A446` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone 17 Pro (`iPhone18,1`) | 27.2.1 | `24B156` |
 | iPhone Air (`iPhone18,4`) | 27.2.1 | `24B156` |
@@ -44,9 +45,9 @@ can be viewed from the Status section of the app.
 - `Fluidity/FluidityRun.m`, `bridging_header.h` — apply pipeline and UI phases
 - `Fluidity/remotecall/duo_milestone.{h,m}` — RemoteCall core and animation-speed logic
 - `Fluidity/remotecall/duo_worker_io.{h,m}` — authenticated worker I/O
-- `Fluidity/remotecall/offsets_24a94425.h` — exact x1 target layouts
+- `Fluidity/remotecall/offsets_24a94425.h` — exact x1 and A16 (39-bit) target layouts
 - `sources/krw`, `sources/kaslr` — Terminus kernel read/write and KASLR recovery
-- `resources/` — ANE HWX templates
+- `resources/` — ANE HWX templates (the A16 profile retargets subtype 7/11 carriers to subtype 6 at load)
 - `third_party/` — libgrabkernel2 and partial (MIT)
 
 ## Credits

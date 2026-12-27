@@ -628,14 +628,16 @@ BOOL krw_process_layout(KRWProcessLayout *layout) {
     if (sysctlbyname("hw.machine", machine, &size, NULL, 0) != 0) return NO;
     size = sizeof(build) - 1;
     if (sysctlbyname("kern.osversion", build, &size, NULL, 0) != 0) return NO;
-    if (strcmp(build, "24B156") != 0 ||
-        (strcmp(machine, "iPhone18,1") != 0 &&
-         strcmp(machine, "iPhone18,2") != 0)) {
-        return NO;
-    }
+    if (strcmp(build, "24B156") != 0) return NO;
+    const BOOL isH18Pro = strcmp(machine, "iPhone18,1") == 0 ||
+                          strcmp(machine, "iPhone18,2") == 0;
+    const BOOL isAir = strcmp(machine, "iPhone18,4") == 0;
+    if (!isH18Pro && !isAir) return NO;
     memset(layout, 0, sizeof(*layout));
-    // Exact 24B156 H18 layout, identical for iPhone18,1 and iPhone18,2.
-    layout->allproc = 0xfffffe000b7f4940ULL;
+    // Exact 24B156 layout: iPhone18,1/iPhone18,2 share one allproc address;
+    // iPhone Air (iPhone18,4, d23) has its own.
+    layout->allproc = isAir ? 0xfffffe000b854940ULL
+                            : 0xfffffe000b7f4940ULL;
     layout->procPidOffset = 0x60;
     layout->procROOffset = 0x18;
     layout->procROCredOffset = 0x30;
